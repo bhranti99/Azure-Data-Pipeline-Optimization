@@ -1,0 +1,41 @@
+
+{
+    "name": "PL_Ingest_Enterprise_Data",
+    "properties": {
+        "description": "High-performance ingestion pipeline with parallel copies and Azure Monitor logging integration.",
+        "activities": [
+            {
+                "name": "Lookup_Watermark",
+                "type": "Lookup",
+                "typeProperties": {
+                    "source": { "type": "AzureSqlSource", "sqlReaderQuery": "SELECT LastModified FROM sys.watermarks WHERE TableName = 'Sales'" }
+                }
+            },
+            {
+                "name": "Ingest_Parallel_Copy",
+                "type": "Copy",
+                "dependsOn": [ { "activity": "Lookup_Watermark", "dependencyConditions": ["Succeeded"] } ],
+                "typeProperties": {
+                    "source": {
+                        "type": "AzureSqlSource",
+                        "partitionOption": "DynamicRange",
+                        "partitionSettings": { "partitionColumnName": "ID", "partitionUpperBound": "1000000", "partitionLowerBound": "1" }
+                    },
+                    "sink": {
+                        "type": "ParquetSink",
+                        "storeSettings": { "type": "AzureBlobFSWriteSettings" },
+                        "formatSettings": { "type": "ParquetWriteSettings", "compressionCodec": "snappy" }
+                    },
+                    "parallelCopies": 16,
+                    "enableStaging": true,
+                    "stagingSettings": { "linkedServiceName": { "referenceName": "ls_blob_staging", "type": "LinkedServiceReference" } },
+                    "logSettings": {
+                        "enableCopyActivityLog": true,
+                        "copyActivityLogSettings": { "logLevel": "Warning", "enableReliableLogging": true }
+                    }
+                }
+            }
+        ],
+        "annotations": ["Production", "GDPR_Compliant", "v1.2"]
+    }
+}

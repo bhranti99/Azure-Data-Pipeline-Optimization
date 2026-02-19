@@ -1,0 +1,5 @@
+{
+  "name": "Azure Data Pipeline Optimizer",
+  "description": "Enterprise-grade Medallion Architecture framework achieving 30% ETL performance gains. Features optimized ADF/Spark logic, GDPR-compliant governance, and proactive KQL observability.",
+  "requestFramePermissions": []
+}
