@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Enterprise Azure Data Pipeline Framework (v1.0)
 
 [![Production Ready](https://img.shields.io/badge/Status-Production--Ready-emerald)](https://github.com/)
@@ -23,3 +24,6 @@ An enterprise-grade **Medallion Architecture** framework engineered for high-thr
 
 ## 💻 Integrated Pipeline Advisor
 Features a specialized architectural intelligence module for real-time infrastructure auditing, performance troubleshooting, and KQL query generation.
+=======
+# Azure-Data-Pipeline-Optimization
+>>>>>>> 96afe142edd55220d7c71bdf844cdcb8de0aff7a
